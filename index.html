@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.18.1 Animation Helper Generator</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="ambient ambient-left"></div>
+<div class="ambient ambient-right"></div>
+
+<main class="app-shell">
+    <header class="hero">
+        <p class="eyebrow">Browser-Only Converter</p>
+        <h1>Turn Model + Animation Java Into A 1.18.1 Helper</h1>
+        <p class="hero-copy">
+            Upload a Blockbench-exported entity model Java file and a 1.19+ animation Java file, then generate a copy-pasteable helper class with APIs you can call from <code>setupAnim</code>.
+        </p>
+    </header>
+
+    <section class="panel panel-input">
+        <div class="panel-heading">
+            <div>
+                <p class="panel-kicker">Source Files</p>
+                <h2>Upload Or Paste Java</h2>
+            </div>
+            <button id="loadSampleButton" class="button button-secondary" type="button">Load Sample Files</button>
+        </div>
+
+        <div class="upload-grid">
+            <article class="input-card">
+                <div class="card-head">
+                    <div>
+                        <h3>Model Java</h3>
+                        <p class="card-copy">Required. Upload the entity model class that owns the <code>ModelPart</code> fields.</p>
+                    </div>
+                    <label class="button button-secondary button-compact" for="modelJavaFileInput">Choose File</label>
+                </div>
+                <input id="modelJavaFileInput" class="hidden-input" type="file" accept=".java,text/x-java-source,text/plain">
+                <button id="modelJavaDropzone" class="dropzone" type="button">
+                    <span class="dropzone-title">Drop model Java here</span>
+                    <span class="dropzone-subtitle">or click to browse</span>
+                </button>
+                <div id="modelJavaFileMeta" class="file-meta">No model Java selected.</div>
+                <label class="textarea-label" for="modelJavaInput">Model Java Source</label>
+                <textarea id="modelJavaInput" spellcheck="false" placeholder="Paste the Blockbench model Java file here..."></textarea>
+            </article>
+
+            <article class="input-card">
+                <div class="card-head">
+                    <div>
+                        <h3>Animation Java</h3>
+                        <p class="card-copy">Required. Upload the 1.19+ animation definition class exported by Blockbench.</p>
+                    </div>
+                    <label class="button button-secondary button-compact" for="animationJavaFileInput">Choose File</label>
+                </div>
+                <input id="animationJavaFileInput" class="hidden-input" type="file" accept=".java,text/x-java-source,text/plain">
+                <button id="animationJavaDropzone" class="dropzone dropzone-muted" type="button">
+                    <span class="dropzone-title">Drop animation Java here</span>
+                    <span class="dropzone-subtitle">or click to browse</span>
+                </button>
+                <div id="animationJavaFileMeta" class="file-meta">No animation Java selected.</div>
+                <label class="textarea-label" for="animationJavaInput">Animation Java Source</label>
+                <textarea id="animationJavaInput" spellcheck="false" placeholder="Paste the post-1.19 animation Java file here..."></textarea>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel panel-settings">
+        <div class="panel-heading">
+            <div>
+                <p class="panel-kicker">Generation Settings</p>
+                <h2>Customize The Helper Class</h2>
+            </div>
+        </div>
+
+        <div class="settings-grid settings-grid-compact">
+            <label class="field">
+                <span>Java Package</span>
+                <input id="packageNameInput" type="text" value="">
+            </label>
+            <label class="field">
+                <span>Helper Class Name</span>
+                <input id="helperClassNameInput" type="text" value="GeneratedAnimationHelper118">
+            </label>
+        </div>
+
+        <div class="action-bar">
+            <button id="generateButton" class="button button-primary" type="button">Generate Helper Java</button>
+            <button id="downloadButton" class="button button-secondary" type="button" disabled>Download Java File</button>
+            <button id="copyButton" class="button button-secondary" type="button" disabled>Copy To Clipboard</button>
+            <span id="statusPill" class="status-pill">Waiting for model and animation Java.</span>
+        </div>
+    </section>
+
+    <section class="panel panel-summary">
+        <div class="summary-grid summary-grid-wide">
+            <article class="summary-card">
+                <p class="panel-kicker">Model Insight</p>
+                <h3 id="modelSummaryLabel">No model loaded</h3>
+                <ul id="modelList" class="token-list"></ul>
+            </article>
+
+            <article class="summary-card">
+                <p class="panel-kicker">Detected Animations</p>
+                <h3 id="animationSummaryLabel">0 animations</h3>
+                <ul id="animationList" class="token-list"></ul>
+            </article>
+
+            <article class="summary-card">
+                <p class="panel-kicker">Generated APIs</p>
+                <h3 id="apiSummaryLabel">No APIs yet</h3>
+                <ul id="apiList" class="token-list"></ul>
+            </article>
+
+            <article class="summary-card">
+                <p class="panel-kicker">Warnings</p>
+                <h3 id="warningSummaryLabel">No warnings yet</h3>
+                <ul id="warningList" class="warning-list"></ul>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel panel-usage">
+        <div class="panel-heading">
+            <div>
+                <p class="panel-kicker">Usage Snippet</p>
+                <h2>Call This From setupAnim</h2>
+            </div>
+        </div>
+        <pre id="usageOutput" class="code-output code-output-compact"><code>// A usage snippet will appear here after generation.</code></pre>
+    </section>
+
+    <section class="panel panel-output">
+        <div class="panel-heading">
+            <div>
+                <p class="panel-kicker">Generated Output</p>
+                <h2>1.18.1 Helper Java File</h2>
+            </div>
+        </div>
+
+        <div id="errorBanner" class="error-banner hidden"></div>
+        <pre id="javaOutput" class="code-output"><code>// Generated helper Java will appear here.</code></pre>
+    </section>
+</main>
+
+<script src="./app.js"></script>
+</body>
+</html>
